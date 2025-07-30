@@ -2,6 +2,19 @@ const inputBox = document.getElementById('input-box');
 const todoList = document.getElementById('todo-list');
 const completedList = document.getElementById('completed-list');
 
+const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+const date = new Date();
+const day = date.getDate();
+const month = months[date.getMonth()];
+const today = days[date.getDay()];
+const year = date.getFullYear();
+
+
+document.getElementById('today').innerHTML = today + ', ' + day + ' ' + month + ' ' + year;
+
 function addTask() {
     if(inputBox.value === '') {
         alert('You must write something!');
@@ -37,10 +50,10 @@ todoList.addEventListener('click', function(e){
             label.style.textDecoration = 'line-through';
             label.style.color = '#888';
             
-            // Pindahkan ke completed list setelah 1 detik
+// Pindahkan ke completed list setelah 1 detik
             setTimeout(() => {
                 listItem.remove();
-                // Buat elemen baru untuk completed list tanpa checkbox
+// Buat elemen baru untuk completed list tanpa checkbox
                 let completedItem = document.createElement('li');
                 let completedLabel = document.createElement('label');
                 completedLabel.textContent = label.textContent;

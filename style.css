@@ -12,6 +12,54 @@
     padding: 10px;
 }
 
+.container-user {
+    max-width: 540px;
+    margin: 20px auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.user-profile {
+    width: 100%;
+    background: linear-gradient(145deg, #e8f5e8, #d4f1d4);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(171, 196, 171, 0.15);
+    color: #2d5a2d;
+    text-align: center;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+.user-profile h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #27ae60;
+    font-weight: 300;
+    }
+
+.user-profile p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    opacity: 0.8;
+    color: #5a7c5a;
+    }
+
+#today {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #2d5a2d;
+    }
+
 .todo-app {
     width: 100%;
     max-width: 540px;
@@ -58,11 +106,11 @@ input {
     padding: 10px;
 }
 
-button {
+.row button {
     border: none;
     outline: none;
     padding: 16px 50px;
-    background: #ff5945;
+    background: #002765;
     color: #fff;
     font-size: 16px;
     cursor: pointer;
@@ -110,12 +158,29 @@ input[type="checkbox"]:checked + label {
 }
 
 .delete-all {
-    margin-top: 20px;
-    background: #ff0000 !important;
-    padding: 10px 20px !important;
-    font-size: 14px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    padding-left: 20px;
 }
 
-.delete-all:hover {
-    background: #cc0000 !important;
+.delete-all button {
+    padding: 16px 50px;
+    background: transparent;
+    color: #002765;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
+.delete-all button:hover {
+    background-color: #002765;
+    color: #ffffff;
+    border-radius: 40px;
+}
+

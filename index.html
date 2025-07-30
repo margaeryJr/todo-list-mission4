@@ -9,16 +9,17 @@
 <body>
 
 <div class="container">
+    <div class="container-user">
+     <div class="user-profile">
+      <h1>Muji Anti</h1>
+      <p>Division Manager</p>
+      <div id="today">Date</div>
+    </div>
+    </div>
     <div class="todo-app">
         <h2>To-Do List <img src=img/task.png alt="task-icon"></h2>
-        <div class="row">
-            <input type="text" id="input-box" placeholder="add your text">
-            <button onclick="addTask()">Add</button>
-        </div>
-        <form>
-            <ul id="todo-list">
+        <ul id="todo-list">
             </ul>
-    </form>
     </div>
 
     <div class="todo-app">
@@ -28,7 +29,20 @@
             </ul>
         </div>
       </div>
-        <button onclick="deleteAllTasks()" class="delete-all">Delete All Tasks</button>
+
+    <div class="todo-app">
+     <div class="row">
+            <input type="text" id="input-box" placeholder="add new todo list">
+            <button onclick="addTask()">Add</button>
+        </div>
+        <form>
+            
+    </form>
+        <div class="delete-all"> 
+        <button onclick="deleteAllTasks()">Delete All Tasks</button>
+        </div>
+    </div>
+    </div>
     </div>
     </div>
 
