@@ -12,8 +12,29 @@ const month = months[date.getMonth()];
 const today = days[date.getDay()];
 const year = date.getFullYear();
 
-
+// Menampilkan tanggal
 document.getElementById('today').innerHTML = today + ', ' + day + ' ' + month + ' ' + year;
+
+//Menampilkan jam
+function updateClock() {
+    const now = new Date();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    hours = hours < 10 ? "0" + hours : hours;
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    const timeNow = `${hours}:${minutes}:${seconds}`;
+
+    document.getElementById('clock').textContent = timeNow;
+}
+
+// Perbarui tiap 1 detik
+    setInterval(updateClock, 1000);
+    updateClock();
+
 
 function addTask() {
     if(inputBox.value === '') {
@@ -53,7 +74,8 @@ todoList.addEventListener('click', function(e){
 // Pindahkan ke completed list setelah 1 detik
             setTimeout(() => {
                 listItem.remove();
-// Buat elemen baru untuk completed list tanpa checkbox
+
+// Buat completed list tanpa checkbox
                 let completedItem = document.createElement('li');
                 let completedLabel = document.createElement('label');
                 completedLabel.textContent = label.textContent;
@@ -81,7 +103,7 @@ todoList.addEventListener('click', function(e){
     }
 });
 
-// Event listener untuk menghapus task di completed list
+// Event listener untuk hapus task di completed list
 completedList.addEventListener('click', function(e) {
     if (e.target.tagName === 'SPAN') {
         e.target.parentElement.remove();
@@ -89,7 +111,7 @@ completedList.addEventListener('click', function(e) {
     }
 });
 
-// Fungsi untuk menghapus semua task
+// Fungsi untuk hapus semua task
 function deleteAllTasks() {
     if (confirm('Are you sure you want to delete all tasks?')) {
         todoList.innerHTML = '';
@@ -98,7 +120,7 @@ function deleteAllTasks() {
     }
 }
 
-// local storage - simpan kedua list
+// local storage
 function saveData() {
     localStorage.setItem('todoData', todoList.innerHTML);
     localStorage.setItem('completedData', completedList.innerHTML);
