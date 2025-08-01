@@ -76,18 +76,18 @@ todoList.addEventListener('click', function(e){
                 listItem.remove();
 
 // Buat completed list tanpa checkbox
-                let completedItem = document.createElement('li');
-                let completedLabel = document.createElement('label');
-                completedLabel.textContent = label.textContent;
-                completedLabel.style.textDecoration = 'line-through';
-                completedLabel.style.color = '#888';
+        let completedItem = document.createElement('li');
+        let completedLabel = document.createElement('label');
+        completedLabel.textContent = label.textContent;
+        completedLabel.style.textDecoration = 'line-through';
+        completedLabel.style.color = '#888';
                 
-                let completedSpan = document.createElement('span');
-                completedSpan.innerHTML = "\u00d7";
+        let completedSpan = document.createElement('span');
+        completedSpan.innerHTML = "\u00d7";
                 
-                completedItem.appendChild(completedLabel);
-                completedItem.appendChild(completedSpan);
-                completedList.appendChild(completedItem);
+        completedItem.appendChild(completedLabel);
+        completedItem.appendChild(completedSpan);
+        completedList.appendChild(completedItem);
                 
                 saveData();
             }, 1000);

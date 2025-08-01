@@ -71,8 +71,16 @@
     max-width: 540px;
     background: #ADD8E6;
     margin: 5px auto 10px;
-    padding: 40px 30px 70px;
+    padding: 20px 30px 50px;
     border-radius: 10px;
+}
+
+.todo-app p{
+    padding: 10px;
+    display: flex;
+    justify-content: flex-start;
+    color: #002765;
+    font-size: 16px;
 }
 
 .todo-app h2 {
@@ -86,11 +94,6 @@
     width: 30px;
     margin-left: 10px;
 
-}
-
-form {
-    display: flex;
-    flex-direction: column;
 }
 
 .row {
@@ -109,7 +112,17 @@ form {
     justify-content: space-between;
 }
 
-input {
+.row-name, .row-level, .row-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 10px;  
+}
+
+input, select {
     flex: 1;
     border: none;
     outline: none;
@@ -117,19 +130,21 @@ input {
     padding: 10px;
 }
 
-.row button {
+#input-level {
     border: none;
     outline: none;
-    padding: 16px 50px;
-    background: #002765;
-    color: #fff;
-    font-size: 16px;
+    background: transparent;
+    appearance: none;
     cursor: pointer;
-    border-radius: 40px;
 }
 
-.row button:hover {
-    background: #1E90FF;
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
 }
 
 ul li {
@@ -172,6 +187,33 @@ input[type="checkbox"]:checked + label {
     margin-right: 10px;
 }
 
+.button-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    padding-left: 20px;
+}
+
+.button-add button {
+    padding: 10px 30px;
+    background: #002765 ;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 40px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-style: none;
+}
+
+.button-add button:hover {
+    background: #1E90FF;
+    border-style: none;
+}
+
 .delete-all {
     display: flex;
     align-items: center;
@@ -182,8 +224,8 @@ input[type="checkbox"]:checked + label {
 
 .delete-all button {
     padding: 10px 30px;
-    background: transparent;
-    color: #002765;
+    background: #002765;
+    color: #ffffff;
     font-size: 14px;
     cursor: pointer;
     border-radius: 40px;
@@ -191,11 +233,11 @@ input[type="checkbox"]:checked + label {
     display: flex;
     justify-content: center;
     align-items: center;
+    border-style: none;
 }
 
 .delete-all button:hover {
     background-color: #DC143C;
-    color: #ffffff;
     border-style: none;
 }
 

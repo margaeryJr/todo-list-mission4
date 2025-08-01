@@ -33,34 +33,31 @@
     </div>
 
     <div class="todo-app">
-    <div class="form">
-        <div class="row">
+        <p>Add Task Name</p>
+        <div class="row-name">
             <input type="text" id="input-box" placeholder="add new todo list">
         </div>
-        <div class="row">
-            <select id="level" name="level" placeholder="choose task priority">
-            <option value="">Choose task priority</option>
+        <p>Priority Level</p>
+        <div class="row-level">
+            <select id="input-level">
+            <option value="low" style="opacity: 0.8;">choose task priority</option>
             <option value="low">Low Priority</option>
             <option value="medium">Medium Priority</option>
             <option value="high">High Priority</option>
             </select>
         </div>
-        <div class="row">
-            <label for="due-to">Due To</label>
+        <p>Due To</p>
+        <div class="row-date">
             <input type="date" />
+        </div>
+        <div class="button-add">
             <button onclick="addTask()">Add</button>
         </div>
-    </div>
-    </div>
-    </form>
         <div class="delete-all"> 
-        <button onclick="deleteAllTasks()">Delete All Tasks</button>
+            <button onclick="deleteAllTasks()">Delete All Tasks</button>
         </div>
     </div>
-    </div>
-    </div>
-    </div>
-
+        
 </div>
 <script src="script.js"></script>
 </body>
