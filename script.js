@@ -1,9 +1,10 @@
 const inputBox = document.getElementById('input-box');
+const inputLevel = document.getElementById('input-level');
+const inputDate = document.querySelector('.row-date input');
 const todoList = document.getElementById('todo-list');
 const completedList = document.getElementById('completed-list');
 
 const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-
 const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
 const date = new Date();
@@ -14,58 +15,59 @@ const year = date.getFullYear();
 
 // Menampilkan tanggal
 document.getElementById('today').innerHTML = today + ', ' + day + ' ' + month + ' ' + year;
+// Kalau mau lebih pendek bisa juga pake cara
+// document.getElementById('today').innetHTML = `${days[date.getDay()]}, ${date.getDate()} ${months.getMonths()} ${date.getFullYear()}`;
 
 //Menampilkan jam
 function updateClock() {
     const now = new Date();
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    let seconds = now.getSeconds();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
 
-    hours = hours < 10 ? "0" + hours : hours;
-    minutes = minutes < 10 ? "0" + minutes : minutes;
-    seconds = seconds < 10 ? "0" + seconds : seconds;
-
-    const timeNow = `${hours}:${minutes}:${seconds}`;
-
-    document.getElementById('clock').textContent = timeNow;
+    document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`; 
 }
 
-// Perbarui tiap 1 detik
     setInterval(updateClock, 1000);
     updateClock();
 
-
+// Tambah Task
 function addTask() {
-    if(inputBox.value === '') {
-        alert('You must write something!');
+    const taskName  = inputBox.value.trim();
+    const level = inputLevel.value;
+    const dueDate = inputDate.value;
+
+    if(!taskName || !level || !dueDate) {
+        alert('Isi semua field!');
+        return;
     }
-    else {
-        let li = document.createElement('li');
-        let checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.className = 'task-checkbox';
 
-        let label = document.createElement('label');
-        label.textContent = inputBox.value;
+    const li = document.createElement('li');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'task-checkbox';
 
-        let span = document.createElement('span');
-        span.innerHTML = "\u00d7"; //tombol delete
+    const label = document.createElement('label');
+    label.innerHTML = `<strong>${taskName}</strong> - ${level} - ${dueDate}`;
+    
+    const span = document.createElement('span');
+    span.innerHTML = "\u00d7"; //tombol delete
         
-        li.appendChild(checkbox);
-        li.appendChild(label);
-        li.appendChild(span);
-        todoList.appendChild(li);
+    li.appendChild(checkbox);
+    li.appendChild(label);
+    li.appendChild(span);
+    todoList.appendChild(li);
 
         inputBox.value = '';
+        inputLevel.value = '';
+        inputDate.value = '';
         saveData();
-    }
 }
 
 todoList.addEventListener('click', function(e){
     if(e.target.classList.contains('task-checkbox')) {
         const label = e.target.nextElementSibling;
-        const listItem = e.target.parentElement;
+        const li = e.target.parentElement;
         
         if(e.target.checked) {
             label.style.textDecoration = 'line-through';
@@ -73,16 +75,16 @@ todoList.addEventListener('click', function(e){
             
 // Pindahkan ke completed list setelah 1 detik
             setTimeout(() => {
-                listItem.remove();
+                li.remove();
 
 // Buat completed list tanpa checkbox
-        let completedItem = document.createElement('li');
-        let completedLabel = document.createElement('label');
-        completedLabel.textContent = label.textContent;
+        const completedItem = document.createElement('li');
+        const completedLabel = document.createElement('label');
+        completedLabel.innerHTML = label.innerHTML;
         completedLabel.style.textDecoration = 'line-through';
         completedLabel.style.color = '#888';
                 
-        let completedSpan = document.createElement('span');
+        const completedSpan = document.createElement('span');
         completedSpan.innerHTML = "\u00d7";
                 
         completedItem.appendChild(completedLabel);
@@ -113,7 +115,7 @@ completedList.addEventListener('click', function(e) {
 
 // Fungsi untuk hapus semua task
 function deleteAllTasks() {
-    if (confirm('Are you sure you want to delete all tasks?')) {
+    if (confirm('Hapus semua tugas?')) {
         todoList.innerHTML = '';
         completedList.innerHTML = '';
         saveData();

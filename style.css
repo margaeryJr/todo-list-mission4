@@ -138,6 +138,18 @@ input, select {
     cursor: pointer;
 }
 
+.priority.low {
+    color: rgb(84, 206, 139);
+    font-weight: bold;
+}
+.priority.medium {
+    color: rgb(0, 119, 255);
+    font-weight: bold;
+}
+.priority.high {
+    color: rgb(246, 70, 99);
+    font-weight: bold;
+}
 
 input {
     flex: 1;
